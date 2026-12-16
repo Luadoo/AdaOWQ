@@ -40,6 +40,9 @@ AdaOWQ:
 |
 ├── lm_eval (this is basic lm_eval files)
 
+<img width="668" height="270" alt="image" src="https://github.com/user-attachments/assets/2bd0d950-0b9d-43ea-b411-71a049908fb0" />
+
+
 
 # 5. Usage Instructions
 
