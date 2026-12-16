@@ -1,0 +1,39 @@
+ninja_required_version = 1.3
+cxx = /home/xujie-intern/xujie-intern/miniconda/envs/myllm/bin/x86_64-conda-linux-gnu-c++
+nvcc = /home/xujie-intern/xujie-intern/miniconda/envs/myllm/bin/nvcc
+
+cflags = -march=x86-64-v2 -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /home/xujie-intern/xujie-intern/miniconda/envs/myllm/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/targets/x86_64-linux/include -DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /home/xujie-intern/xujie-intern/miniconda/envs/myllm/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/targets/x86_64-linux/include -fPIC -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/lib/python3.10/site-packages/torch/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/include/python3.10 -c
+post_cflags = -g -O3 -fopenmp -lgomp -std=c++17 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=owq_cuda
+cuda_cflags = -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/lib/python3.10/site-packages/torch/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/include -I/home/xujie-intern/xujie-intern/miniconda/envs/myllm/include/python3.10 -c
+cuda_post_cflags = -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 --expt-relaxed-constexpr --expt-extended-lambda --use_fast_math --threads=8 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_120,code=sm_120 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=owq_cuda -ccbin /home/xujie-intern/xujie-intern/miniconda/envs/myllm/bin/x86_64-conda-linux-gnu-cc
+cuda_dlink_post_cflags = 
+sycl_dlink_post_cflags = 
+ldflags = 
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+rule cuda_compile
+  depfile = $out.d
+  deps = gcc
+  command = $nvcc -MD -MF $out.d $cuda_cflags -c $in -o $out $cuda_post_cflags
+
+
+
+
+
+
+
+build /data-model/infer-r1/xujie/my_code/owq/owq/kernel/build/temp.linux-x86_64-cpython-310/dequant.o: cuda_compile /data-model/infer-r1/xujie/my_code/owq/owq/kernel/dequant.cu
+build /data-model/infer-r1/xujie/my_code/owq/owq/kernel/build/temp.linux-x86_64-cpython-310/gemv.o: cuda_compile /data-model/infer-r1/xujie/my_code/owq/owq/kernel/gemv.cu
+build /data-model/infer-r1/xujie/my_code/owq/owq/kernel/build/temp.linux-x86_64-cpython-310/owq_cuda.o: compile /data-model/infer-r1/xujie/my_code/owq/owq/kernel/owq_cuda.cpp
+
+
+
+
+
+
+
+
