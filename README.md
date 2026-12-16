@@ -1,7 +1,7 @@
 # 1. Title: A Three-Tier Outlier Allocation and Protection Framework for Low-bit Weight Quantization in Large Language Models
 
 
-## This is a submitted paper to journal for peer review.
+## This is a submitted paper for peer review.
 
 
 # 2. Description:
@@ -11,9 +11,9 @@ AdaOWQ is an adaptive, three-tier mixed-precision post-training quantization (PT
 # 3. Dataset Information: (Custom medical datasets)
 * /your file location/utils/custom_data.json.gz (This dataset is from Unisound AI Technology Co., Ltd., Beijing, China, for end-device inference and to protect private user data information)
 
-* We also follow GPTQ, AWQ, OWQ papers under a standardized setting of 128 samples with a sequence length of 2048, which is quantization calibration dataset. We did not use any other dataset preprocessing.
+* We also follow the GPTQ, AWQ, and OWQ papers under a standardized setting of 128 samples with a sequence length of 2048, which is the quantization calibration dataset. We did not use any other dataset preprocessing.
 
-* In the utils/datautils.py for dataset details.
+* In utils/datautils.py for dataset details.
 
 
 # 4. Code Information:
@@ -28,7 +28,7 @@ AdaOWQ:
 |-- model-config-qwen.json (this part have special for Qwen2.5-14B, Qwen2.5-7B)
 |-- zeroshot.py
 |-- lm_eval.py
-|-- logs (In here show our quantization methods result for example.)
+|-- logs (In here, show our quantization methods' results, for example.)
 ├── adaowq
 │   |-- kernel
 │   |-- utils 
@@ -78,7 +78,7 @@ We used Python libraries, and for that version, we have uploaded a requirements 
 Not applicable; we depend on the baseline OWQ [1] paper and do not use any data processing or modeling.
 
 
-# 8. Reference (this also reference in paper)
+# 8. Reference (this is also referenced in the paper)
 [1] OWQ papers: https://github.com/xvyaward/owq/blob/main/README.md
 [2] C4 dataset: 
 Raffel, C.; Shazeer, N.; Roberts, A.; Lee, K.; Narang, S.; Matena, M.; Zhou, Y.; Li, W.; Liu, P.J. Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of Machine Learning Research 2020, 21, 1–67. 
