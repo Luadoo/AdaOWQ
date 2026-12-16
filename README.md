@@ -1,6 +1,7 @@
-# 1. Title: Adaptive Outlier Allocation Protection for Three-Tier Weight Quantization in Large Language Models
+# 1. Title: A Three-Tier Outlier Allocation and Protection Framework for Low-bit Weight Quantization in Large Language Models
 
-## This is a submitted paper to the PeerJ Computer Science journal for peer review.
+
+## This is a submitted paper to journal for peer review.
 
 
 # 2. Description:
