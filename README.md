@@ -96,7 +96,7 @@ Clark, C.; Lee, K.; Chang, M.W.; Kwiatkowski, T.; Collins, M.; Toutanova, K. Boo
 
 ## 9. Citation
 If you use this code or method in your research, please cite our manuscript:
-[AdaOWQ], Under Review at PeerJ Computer Science, 2026.
+[AdaOWQ].
 
 
 ## 10. License
